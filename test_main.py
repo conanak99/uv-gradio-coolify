@@ -1289,11 +1289,13 @@ class UiConfigTests(unittest.TestCase):
         with patch.object(main.demo, "launch") as launch:
             main.launch_app(7860)
 
+        self.assertTrue(main.FAVICON_PATH.is_file())
         launch.assert_called_once_with(
             server_name="0.0.0.0",
             server_port=7860,
             css=main.PROMPT_CSS,
             allowed_paths=[str(nano_gpt_api.OUTPUT_CACHE_PATH)],
+            favicon_path=str(main.FAVICON_PATH),
         )
 
 

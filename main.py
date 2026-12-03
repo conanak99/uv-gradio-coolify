@@ -1,6 +1,7 @@
 import logging
 import os
 from html import escape
+from pathlib import Path
 
 from dotenv import load_dotenv
 import gradio as gr
@@ -28,6 +29,7 @@ BROWSER_STATE_SECRET = os.environ.get(
     "BROWSER_STATE_SECRET",
     "image-studio-browser-state-v1",
 )
+FAVICON_PATH = Path(__file__).resolve().parent / "favicon.svg"
 
 
 def valid_model_selection(
@@ -394,6 +396,7 @@ def launch_app(port: int | None = None):
         server_port=port,
         css=PROMPT_CSS,
         allowed_paths=[str(OUTPUT_CACHE_PATH)],
+        favicon_path=str(FAVICON_PATH),
     )
 
 
